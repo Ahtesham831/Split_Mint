@@ -5,6 +5,7 @@ import { Card, CardHeader, CardTitle, CardContent, CardFooter } from './ui/card'
 import { X } from 'lucide-react';
 import axios from 'axios';
 import { cn } from '../lib/utils';
+import API_URL from '../config';
 
 export default function AddExpenseModal({ group, existingExpense, onClose, onExpenseAdded }) {
     const [description, setDescription] = useState('');
@@ -119,9 +120,9 @@ export default function AddExpenseModal({ group, existingExpense, onClose, onExp
 
             let res;
             if (existingExpense) {
-                res = await axios.put(`http://localhost:5000/api/expenses/${existingExpense._id}`, payload);
+                res = await axios.put(`${API_URL}/expenses/${existingExpense._id}`, payload);
             } else {
-                res = await axios.post('http://localhost:5000/api/expenses', payload);
+                res = await axios.post(`${API_URL}/expenses`, payload);
             }
 
             onExpenseAdded(res.data);

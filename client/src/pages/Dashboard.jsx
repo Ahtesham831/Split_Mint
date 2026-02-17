@@ -8,6 +8,7 @@ import { cn } from '../lib/utils';
 import { Plus, Settings, TrendingUp, TrendingDown, Wallet, LogOut, Loader2, ArrowUpRight, ArrowDownLeft, Users, CheckCircle2 } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '../components/ui/card';
 import axios from 'axios';
+import API_URL from '../config';
 
 export default function Dashboard() {
     const { user, logout } = useAuth();
@@ -33,8 +34,8 @@ export default function Dashboard() {
         if (!user) return;
         try {
             const [groupsRes, expensesRes] = await Promise.all([
-                axios.get('http://localhost:5000/api/groups'),
-                axios.get('http://localhost:5000/api/expenses/my-expenses')
+                axios.get(`${API_URL}/groups`),
+                axios.get(`${API_URL}/expenses/my-expenses`)
             ]);
 
             setGroups(groupsRes.data);

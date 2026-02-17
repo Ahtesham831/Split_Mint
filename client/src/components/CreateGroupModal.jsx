@@ -4,6 +4,7 @@ import { Input } from './ui/input';
 import { Card, CardHeader, CardTitle, CardContent, CardFooter } from './ui/card';
 import axios from 'axios';
 import { X, Plus, Trash2 } from 'lucide-react';
+import API_URL from '../config';
 
 export default function CreateGroupModal({ onClose, onGroupCreated }) {
     const [name, setName] = useState('');
@@ -38,7 +39,7 @@ export default function CreateGroupModal({ onClose, onGroupCreated }) {
         }
 
         try {
-            const res = await axios.post('http://localhost:5000/api/groups', {
+            const res = await axios.post(`${API_URL}/groups`, {
                 name,
                 members,
                 ownerInitialBalance: parseFloat(ownerInitialBalance) || 0

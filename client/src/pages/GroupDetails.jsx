@@ -9,6 +9,7 @@ import AddExpenseModal from '../components/AddExpenseModal';
 import { Card, CardHeader, CardTitle, CardContent } from '../components/ui/card';
 import { cn } from '../lib/utils';
 import { useAuth } from '../context/AuthContext';
+import API_URL from '../config';
 
 export default function GroupDetails() {
     const { id } = useParams();
@@ -28,8 +29,8 @@ export default function GroupDetails() {
         try {
             setError(null);
             const [groupRes, expenseRes] = await Promise.all([
-                axios.get(`http://localhost:5000/api/groups/${id}`),
-                axios.get(`http://localhost:5000/api/expenses/group/${id}`)
+                axios.get(`${API_URL}/groups/${id}`),
+                axios.get(`${API_URL}/expenses/group/${id}`)
             ]);
             setGroup(groupRes.data);
             setExpenses(expenseRes.data);
@@ -44,7 +45,7 @@ export default function GroupDetails() {
     const deleteExpense = async (expenseId) => {
         if (!window.confirm("Are you sure you want to delete this expense?")) return;
         try {
-            await axios.delete(`http://localhost:5000/api/expenses/${expenseId}`);
+            await axios.delete(`${API_URL}/expenses/${expenseId}`);
             setExpenses(expenses.filter(e => e._id !== expenseId));
         } catch (err) {
             alert("Failed to delete expense");
@@ -121,7 +122,7 @@ export default function GroupDetails() {
     const deleteGroup = async () => {
         if (!window.confirm("Are you sure you want to delete this group? All expenses will be lost.")) return;
         try {
-            await axios.delete(`http://localhost:5000/api/groups/${id}`);
+            await axios.delete(`${API_URL}/groups/${id}`);
             navigate('/dashboard');
         } catch (err) {
             console.error(err);

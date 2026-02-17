@@ -5,6 +5,7 @@ import { Input } from './ui/input';
 import { Card, CardHeader, CardTitle, CardContent, CardFooter } from './ui/card';
 import { X } from 'lucide-react';
 import axios from 'axios';
+import API_URL from '../config';
 
 export default function EditProfileModal({ onClose }) {
     const { user, login } = useAuth(); // We'll use login to update the context state
@@ -19,7 +20,7 @@ export default function EditProfileModal({ onClose }) {
 
         try {
             const token = localStorage.getItem('token');
-            const res = await axios.put('http://localhost:5000/api/auth/me', { name }, {
+            const res = await axios.put(`${API_URL}/auth/me`, { name }, {
                 headers: { Authorization: `Bearer ${token}` }
             });
 
